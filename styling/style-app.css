@@ -1,0 +1,374 @@
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    /* Hide Streamlit default chrome */
+    #MainMenu, header, footer, [data-testid="stToolbar"],
+    [data-testid="stDecoration"], [data-testid="stStatusWidget"] {
+        visibility: hidden;
+        height: 0;
+        display: none;
+    }
+
+    /* Full-page soft mint radial background */
+    .stApp {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background:
+            radial-gradient(ellipse 68% 48% at 50% 42%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0) 100%),
+            radial-gradient(circle at 8% 6%, #c9f0cf 0%, rgba(201, 240, 207, 0) 42%),
+            radial-gradient(circle at 95% 4%, #c2edc9 0%, rgba(194, 237, 201, 0) 44%),
+            radial-gradient(circle at 92% 96%, #bfecc7 0%, rgba(191, 236, 199, 0) 48%),
+            radial-gradient(circle at 6% 94%, #caf1d0 0%, rgba(202, 241, 208, 0) 45%),
+            linear-gradient(180deg, #effbf1 0%, #f6fdf7 48%, #e2f7e5 100%);
+        background-attachment: fixed;
+        min-height: 100vh;
+    }
+
+    /* Main centered container */
+    .block-container {
+        max-width: 740px !important;
+        padding-top: 1.4rem !important;
+        padding-bottom: 2.8rem !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        margin: 0 auto !important;
+    }
+
+    /* ------------------------------------------------------------
+       Top frosted-glass pill navbar (pure flexbox — always horizontal)
+    ------------------------------------------------------------ */
+    .navbar-pill {
+        position: relative;
+        z-index: 50;
+        width: 100%;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.68rem 1.35rem;
+        margin: 0 auto 0.6rem auto;
+        border-radius: 999px;
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.62) 0%,
+            rgba(232, 249, 236, 0.44) 100%
+        );
+        border: 1.5px solid rgba(255, 255, 255, 0.92);
+        box-shadow:
+            0 14px 32px rgba(10, 92, 38, 0.12),
+            0 3px 8px rgba(8, 27, 54, 0.04),
+            inset 0 1px 1px rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(18px) saturate(135%);
+        -webkit-backdrop-filter: blur(18px) saturate(135%);
+    }
+
+    .brand-group {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 0.72rem;
+        min-width: 0;
+    }
+
+    .brand-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .brand-logo svg {
+        width: 40px;
+        height: 46px;
+        display: block;
+    }
+
+    .brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.08;
+        min-width: 0;
+    }
+
+    .brand-name {
+        font-size: 1.52rem;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .brand-name .bus { color: #081b36; }
+    .brand-name .opti { color: #0d8a32; }
+
+    .brand-tagline {
+        font-size: 0.73rem;
+        font-weight: 500;
+        color: #162944;
+        letter-spacing: 0.005em;
+        margin-top: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Native HTML hamburger dropdown menu inside the right side of the pill */
+    .nav-menu {
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    .nav-menu summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        transition: background 0.16s ease, transform 0.16s ease;
+        user-select: none;
+    }
+
+    .nav-menu summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .nav-menu summary:hover {
+        background: rgba(13, 138, 50, 0.10);
+        transform: scale(1.06);
+    }
+
+    .nav-menu[open] summary {
+        background: rgba(13, 138, 50, 0.12);
+    }
+
+    .nav-dropdown {
+        position: absolute;
+        top: calc(100% + 14px);
+        right: -4px;
+        min-width: 210px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0.55rem;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.90);
+        border: 1.5px solid rgba(255, 255, 255, 0.98);
+        box-shadow: 0 14px 32px rgba(10, 92, 38, 0.14);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        z-index: 100;
+    }
+
+    .nav-dropdown a {
+        text-decoration: none;
+        font-size: 0.90rem;
+        font-weight: 600;
+        color: #081b36;
+        padding: 0.55rem 0.9rem;
+        border-radius: 12px;
+        white-space: nowrap;
+        transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-dropdown a:hover {
+        background: #e2f6e6;
+        color: #0d8a32;
+    }
+
+    /* ------------------------------------------------------------
+       Hero illustration
+    ------------------------------------------------------------ */
+    .hero-visual {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0.15rem auto 0.15rem auto;
+    }
+
+    .hero-visual img {
+        width: 100%;
+        max-width: 650px;
+        height: auto;
+        display: block;
+        border-radius: 16px;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    /* ------------------------------------------------------------
+       Hero headline & subheadline
+    ------------------------------------------------------------ */
+    .hero-copy {
+        text-align: center;
+        padding: 0.15rem 0.5rem 1.15rem 0.5rem;
+    }
+
+    .hero-title {
+        font-size: clamp(1.95rem, 5.4vw, 3.05rem);
+        font-weight: 800;
+        line-height: 1.14;
+        letter-spacing: -0.028em;
+        color: #071936;
+        margin: 0 auto 0.85rem auto;
+    }
+
+    .ia-highlight {
+        position: relative;
+        display: inline-block;
+        color: #0d8a32;
+    }
+
+    .ia-underline {
+        position: absolute;
+        left: -10px;
+        right: -6px;
+        bottom: -9px;
+        width: calc(100% + 16px);
+        height: 13px;
+        pointer-events: none;
+    }
+
+    .hero-subtitle {
+        font-size: clamp(0.95rem, 2.2vw, 1.08rem);
+        font-weight: 500;
+        line-height: 1.5;
+        color: #132540;
+        max-width: 540px;
+        margin: 0 auto;
+    }
+
+    /* ------------------------------------------------------------
+       Centered, large, translucent glassmorphic CTA button
+       (Targets Streamlit's real DOM directly — never detached!)
+    ------------------------------------------------------------ */
+    div[data-testid="stButton"] {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
+        margin: 0.65rem auto 1.35rem auto !important;
+    }
+
+    div[data-testid="stButton"] > button {
+        width: min(92%, 420px) !important;
+        min-height: 76px !important;
+        padding: 1.05rem 2.3rem !important;
+        border-radius: 999px !important;
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.42) 0%,
+            rgba(220, 246, 226, 0.24) 100%
+        ) !important;
+        border: 2px solid rgba(255, 255, 255, 0.94) !important;
+        outline: 1.5px solid rgba(255, 255, 255, 0.72) !important;
+        outline-offset: -7px !important;
+        color: #065b20 !important;
+        box-shadow:
+            0 22px 42px rgba(10, 92, 38, 0.20),
+            0 10px 20px rgba(10, 92, 38, 0.11),
+            0 3px 8px rgba(8, 27, 54, 0.06),
+            inset 0 2px 3px rgba(255, 255, 255, 0.95),
+            inset 0 -4px 10px rgba(13, 138, 50, 0.08) !important;
+        backdrop-filter: blur(18px) saturate(140%) !important;
+        -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+        cursor: pointer !important;
+    }
+
+    div[data-testid="stButton"] > button:hover {
+        transform: translateY(-3px) !important;
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.58) 0%,
+            rgba(218, 245, 224, 0.38) 100%
+        ) !important;
+        color: #044718 !important;
+        box-shadow:
+            0 26px 48px rgba(10, 92, 38, 0.25),
+            0 12px 24px rgba(10, 92, 38, 0.13),
+            0 4px 10px rgba(8, 27, 54, 0.07),
+            inset 0 2px 4px #ffffff,
+            inset 0 -4px 10px rgba(13, 138, 50, 0.10) !important;
+    }
+
+    div[data-testid="stButton"] > button:active {
+        transform: translateY(0px) !important;
+    }
+
+    div[data-testid="stButton"] > button p {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        font-size: clamp(1.12rem, 3.2vw, 1.38rem) !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.012em !important;
+        color: #065b20 !important;
+        margin: 0 !important;
+        white-space: nowrap !important;
+    }
+
+    /* Onboarding card shown when CTA is clicked */
+    .onboarding-card {
+        margin: 1rem auto 0.75rem auto;
+        max-width: 560px;
+        padding: 1.25rem 1.4rem;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.84);
+        border: 1.5px solid rgba(255, 255, 255, 0.96);
+        box-shadow: 0 12px 28px rgba(13, 107, 46, 0.10);
+        text-align: center;
+        color: #081b36;
+        backdrop-filter: blur(14px);
+    }
+    .onboarding-card h4 {
+        margin: 0 0 0.35rem 0;
+        color: #0d8a32;
+        font-weight: 700;
+    }
+    .onboarding-card p {
+        margin: 0;
+        font-size: 0.93rem;
+        color: #243854;
+    }
+
+    /* ------------------------------------------------------------
+       Responsive tweaks for small phones
+    ------------------------------------------------------------ */
+    @media (max-width: 520px) {
+        .block-container {
+            padding-top: 0.9rem !important;
+            padding-left: 0.75rem !important;
+            padding-right: 0.75rem !important;
+        }
+        .navbar-pill {
+            padding: 0.52rem 0.95rem 0.52rem 1rem;
+        }
+        .brand-logo svg {
+            width: 34px;
+            height: 39px;
+        }
+        .brand-group {
+            gap: 0.55rem;
+        }
+        .brand-name {
+            font-size: 1.28rem;
+        }
+        .brand-tagline {
+            font-size: 0.65rem;
+        }
+        .nav-menu summary {
+            width: 36px;
+            height: 36px;
+        }
+        div[data-testid="stButton"] > button {
+            min-height: 66px !important;
+            padding: 0.9rem 1.5rem !important;
+        }
+    }
+    </style>
+   
