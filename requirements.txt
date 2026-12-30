@@ -1,6 +1,4 @@
 streamlit
 sqlalchemy
 pymysql
-numpy
-matplotlib
-scikit-learn
+
